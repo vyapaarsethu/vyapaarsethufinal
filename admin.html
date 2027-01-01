@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vyapaarsethu Admin</title><link rel="stylesheet" href="style.css"><style>
+body{background:#f3f7fc}.admin-wrap{max-width:980px;margin:35px auto;padding:0 16px}.admin-box{background:white;border:1px solid #dce6f1;border-radius:16px;padding:24px;box-shadow:0 8px 28px #123d7510;margin-bottom:18px}.admin-box h1,.admin-box h2{color:#063b83;margin-top:0}.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.admin-form label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:13px;color:#304a70}.admin-form input,.admin-form select,.admin-form textarea{border:1px solid #ccd9e8;border-radius:8px;padding:11px;font:inherit;min-width:0}.admin-form textarea{min-height:75px}.admin-form .wide{grid-column:1/-1}.admin-btn{border:0;background:#063b83;color:white;border-radius:8px;padding:11px 18px;font-weight:800;cursor:pointer}.admin-btn.secondary{background:#e9f1fb;color:#063b83}.admin-btn.danger{background:#b42318}.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.admin-list{display:grid;gap:10px}.admin-item{border:1px solid #dce6f1;border-radius:10px;padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}.admin-item small{display:block;color:#63758d}.status{font-size:13px;color:#52657d;margin:10px 0}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.topline img{width:180px;height:60px;object-fit:contain}@media(max-width:600px){.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}.admin-box{padding:16px}.admin-item{align-items:flex-start;flex-direction:column}}
+</style></head><body><div class="admin-wrap"><div class="topline"><a href="index.html"><img src="logo.webp" alt="VyapaarSethu"></a><a href="index.html">← View Website</a></div>
+<section id="loginBox" class="admin-box"><h1>Admin Login</h1><p>VyapaarSethu website administration</p><form id="loginForm" class="admin-form"><label>Email<input id="email" type="email" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><div class="wide"><button class="admin-btn" type="submit">Sign In</button></div></form><p id="loginStatus" class="status" role="status"></p></section>
+<section id="manageBox" class="hidden"><div class="admin-box"><div class="topline"><div><h1>Manage Businesses</h1><p>സ്ഥാപനങ്ങളുടെ വിവരങ്ങൾ ചേർക്കുക / തിരുത്തുക / നീക്കം ചെയ്യുക</p></div><button id="logoutBtn" class="admin-btn secondary">Sign Out</button></div><p id="manageStatus" class="status" role="status"></p><h2 id="formTitle">Add a Business</h2><form id="businessForm" class="admin-form"><input id="businessId" type="hidden"><label>Business Name *<input id="businessName" required></label><label>Category<select id="businessCategory"><option>Business</option><option>Products</option><option>Services</option><option>Real Estate</option><option>Hotels</option><option>Education</option><option>Healthcare</option><option>Jobs</option></select></label><label>District<select id="businessDistrict"><option value="">Select district</option><option>Kasaragod</option><option>Kannur</option><option>Wayanad</option><option>Kozhikode</option><option>Malappuram</option><option>Palakkad</option><option>Thrissur</option><option>Ernakulam</option><option>Idukki</option><option>Kottayam</option><option>Alappuzha</option><option>Pathanamthitta</option><option>Kollam</option><option>Thiruvananthapuram</option></select></label><label>Phone<input id="businessPhone" type="tel"></label><label>WhatsApp<input id="businessWhatsapp" type="tel"></label><label>Email Address
+  <input id="businessEmail" type="email"
+  placeholder="example@gmail.com">
+</label><label class="wide">Address<input id="businessAddress"></label><label class="wide">Photo URL (optional)<input id="businessImage" type="url" placeholder="https://..."></label><label class="wide">Description<textarea id="businessDescription"></textarea></label><div class="wide admin-actions"><button class="admin-btn" type="submit">Save Business</button><button id="cancelEdit" class="admin-btn secondary" type="button">Clear Form</button></div></form></div>
+<div class="admin-box"><h2>Existing Businesses</h2><div id="businessList" class="admin-list"></div></div>
+
+<div class="admin-box">
+  <h2>Manage Banner Advertisements</h2>
+  <p>Homepage-ൽ Scrolling ആയി കാണിക്കാനുള്ള പരസ്യങ്ങൾ ചേർക്കാം.</p>
+
+  <form id="bannerForm" class="admin-form">
+    <input type="hidden" id="bannerId">
+
+    <label>Business Name *
+      <input id="bannerName" required>
+    </label>
+
+    <label>Expiry Date *
+      <input id="bannerExpiry" type="date" required>
+    </label>
+
+    <label class="wide">Banner Photo *
+      <input id="bannerImage" type="file" accept="image/*">
+    </label>
+
+    <label class="wide">Website / WhatsApp Link
+      <input id="bannerLink" type="url" placeholder="https://...">
+    </label>
+
+    <label>Phone Number
+      <input id="bannerPhone" type="tel">
+    </label>
+
+    <div class="wide admin-actions">
+      <button class="admin-btn" type="submit">Save Advertisement</button>
+      <button class="admin-btn secondary" type="button" id="clearBanner">Clear</button>
+    </div>
+  </form>
+
+  <p id="bannerStatus" class="status"></p>
+  <h2>Existing Advertisements</h2>
+  <div id="bannerList" class="admin-list"></div>
+</div></section></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="admin.js"></script></body></html>

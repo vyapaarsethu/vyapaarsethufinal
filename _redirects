@@ -1,0 +1,5 @@
+# Dynamic XML sitemap from the active Supabase listings
+/sitemap.xml  /.netlify/functions/sitemap  200!
+
+# Server-render each business page so its title, description and content exist in the initial HTML
+/business/*   /.netlify/functions/business?slug=:splat   200!
